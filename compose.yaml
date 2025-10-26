@@ -1,0 +1,18 @@
+services:
+  frontend:
+    image: helloeverybody/nutrition-fe:prod
+    ports:
+      - "4200:80"
+
+  backend:
+    image: helloeverybody/nutrition-be:prod
+    ports:
+      - "3100:3100"
+    depends_on:
+      - database
+
+  database:
+    image: postgres:latest
+    platform: linux/amd64
+    ports:
+      - "5432:5432"
